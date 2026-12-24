@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أخبار الذهب</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/arabic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5/arabic-700.css">
+<style>
+:root{--ground:#e9eff5;--sheet:#fff;--ink:#14273d;--soft:#4b6077;--line:#c3d0dc;--blue:#0b5cad;--orange:#b84a00;--on:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ground:#10243a;--sheet:#19324c;--ink:#ecf2f8;--soft:#b0c2d3;--line:#38536e;--blue:#86c0f7;--orange:#ffab5e;--on:#10243a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.7 "IBM Plex Sans Arabic","Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,sans-serif}
+main{max-width:42rem;margin:auto;padding:1rem 1rem 7rem}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1{font-size:1.0625rem}
+h2{font-size:1.375rem;line-height:1.4;margin:1.75rem 0 .5rem}
+h3{font-size:1.0625rem;line-height:1.5}
+.top{display:flex;justify-content:space-between;gap:1rem;color:var(--soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.now{margin-top:1rem;background:var(--blue);color:var(--on);padding:1rem 1.25rem 1.25rem;border-radius:.375rem}
+.now.stop{background:var(--orange)}
+.state{font-weight:700}
+.left{font-weight:700;font-size:clamp(1.75rem,9vw,2.75rem);line-height:1.3}
+.rail{display:grid;grid-template-columns:2fr 3fr;gap:3px;margin-top:1rem;font-size:.9375rem;line-height:1.4}
+.rail div{padding-inline-end:.75rem;border-top:.625rem solid currentColor;padding-top:.375rem}
+.rail div:first-child{border-top-style:dashed;border-top-width:.25rem;margin-top:.375rem}
+.lead,.note{color:var(--soft)}
+.note{font-size:.9375rem;margin-top:.75rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
+label{font-size:.9375rem;color:var(--soft);display:block}
+.wide{grid-column:1/-1}
+select,input,button{font:inherit;color:var(--ink);width:100%;min-height:3rem;padding:.375rem .75rem;border:1px solid var(--soft);border-radius:.25rem;background:var(--sheet)}
+button{cursor:pointer}
+.main{background:var(--ink);color:var(--ground);border-color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.answer{display:block;font-size:1.5rem;line-height:1.4;font-weight:700;margin-top:1.25rem}
+.up{color:var(--blue)}.down{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:.75rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.5rem 0 .5rem .5rem;border-top:1px solid var(--line);vertical-align:baseline}
+th{font-size:.9375rem;color:var(--soft);font-weight:400}
+.verdict{border-inline-start:.375rem solid var(--orange);padding-inline-start:.875rem;margin:1.25rem 0}
+.rows li{padding:.75rem 0;border-top:1px solid var(--line)}
+.rows .head{display:flex;justify-content:space-between;gap:.75rem;align-items:baseline}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;font-variant-numeric:tabular-nums}
+.moves small,.rows small{display:block;color:var(--soft);font-size:.9375rem}
+.effect{font-weight:700}
+a{color:var(--blue);text-underline-offset:.2em}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.pick button{width:auto;min-height:2.75rem}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--ground);font-weight:700}
+.month{margin:1.5rem 0 .25rem}
+.dates li{display:grid;grid-template-columns:5.75rem 1fr auto;gap:.75rem;padding:.625rem 0;border-top:1px solid var(--line);align-items:baseline}
+.dates small{display:block;color:var(--soft);font-size:.9375rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem;align-items:end}
+.chart{width:100%;height:26rem;border:1px solid var(--line);margin-top:.75rem;background:var(--sheet)}
+nav{position:fixed;inset:auto 0 0;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:42rem;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;border-top:.25rem solid transparent;border-radius:0;background:none;padding:.5rem .125rem;min-height:3.5rem;font-size:.9375rem;color:var(--soft)}
+nav button[aria-current=page]{border-top-color:var(--blue);color:var(--ink);font-weight:700}
+nav button:focus-visible{outline-offset:-3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>أخبار الذهب</h1><span class="num" id="clock"></span></div>
+
+  <section id="p-result">
+    <div class="now" id="now">
+      <p class="state" id="state"></p>
+      <p class="left num" id="left"></p>
+      <p id="what"></p>
+      <div class="rail" id="rail"><div id="r1"></div><div id="r2"></div></div>
+    </div>
+    <h2>نتيجة الخبر</h2>
+    <form id="calc">
+      <label class="wide">الخبر<select id="ev"></select></label>
+      <label>الفعلي<input id="act" autocomplete="off" dir="ltr"></label>
+      <label>المتوقع<input id="fc" autocomplete="off" dir="ltr"></label>
+      <label class="wide">سعر الذهب قبل الخبر (اختياري)<input id="px" autocomplete="off" dir="ltr" placeholder="3640"></label>
+      <button class="wide main">حلّل النتيجة</button>
+    </form>
+    <div id="result" role="status"></div>
+    <h2>شارت الذهب</h2>
+    <button id="openchart">افتح الشارت المباشر</button>
+    <div id="chart"></div>
+    <p class="note">الشارت من TradingView ومحتاج إنترنت. السعر ممكن يختلف شوية عن البروكر.</p>
+  </section>
+
+  <section id="p-review" hidden>
+    <h2>تأثير الأخبار القديمة</h2>
+    <p class="lead">من 2022 لأول أبريل 2025. حركة الذهب بالدولار من قبل الخبر مباشرة.</p>
+    <label>الخبر<select id="rev"></select></label>
+    <div class="pick" id="revside" role="group" aria-label="نتيجة الخبر"></div>
+    <div id="revsum"></div>
+    <ul class="rows" id="revlist"></ul>
+  </section>
+
+  <section id="p-dates" hidden>
+    <h2>المنبه</h2>
+    <p class="lead">أضمن طريقة: ضيف المواعيد لتقويم الموبايل، وهو ينبهك حتى لو الصفحة مقفولة.</p>
+    <div class="pair">
+      <label>التنبيه قبل الخبر<select id="lead"><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></label>
+      <button id="ics" class="main">نزّل ملف التقويم</button>
+    </div>
+    <p class="note">الملف بينزّل الأنواع اللي مختارها تحت.</p>
+    <button id="bell" aria-pressed="false" style="margin-top:.75rem">شغّل جرس الصفحة</button>
+    <p class="note" id="bellnote">الجرس بيرن قبل الخبر بـ15 دقيقة و5 دقايق، والصفحة لازم تفضل مفتوحة على الشاشة.</p>
+    <h2>مواعيد 2027 بتوقيت الإمارات</h2>
+    <div class="pick" id="pick" role="group" aria-label="نوع الخبر"></div>
+    <div id="list"></div>
+    <p class="note">المصادر: BLS وBEA ومكتب الإحصاء الأمريكي Census والفيدرالي والمركزي الأوروبي وبنك اليابان. اتراجعت يوم 24 ديسمبر 2026، وممكن تتغير.</p>
+  </section>
+
+  <section id="p-log" hidden>
+    <h2>سجلي</h2>
+    <p class="lead" id="logsum"></p>
+    <ul class="rows" id="log"></ul>
+    <button id="copy" hidden style="margin-top:1rem">انسخ السجل</button>
+    <p class="note" id="lognote">السجل محفوظ على الجهاز ده بس. انسخه كل فترة عشان ما يضيعش.</p>
+  </section>
+
+  <section id="p-news" hidden>
+    <h2>الأخبار</h2>
+    <p class="lead" id="stamp"></p>
+    <ul class="rows" id="news"></ul>
+    <p class="note">التأثير على الذهب استنتاج من الخبر، مش جزء منه.</p>
+  </section>
+</main>
+<nav aria-label="الأقسام"><div id="tabs"></div></nav>
+<script>
+// ===== لو فيه ملف news.json جنب الصفحة، بياخد مكان الأخبار دي =====
+const NEWS = {updated:"2026-12-24", items:[
+ {title:"أمريكا والصين مدّوا هدنة الرسوم الجمركية لحد 10 يوليو", effect:"down", why:"القلق أقل، فالطلب على الملاذ الآمن أقل.", source:"Northern Daily Leader", url:"https://www.northerndailyleader.com.au/story/9414029/us-china-trade-truce-a-christmas-gift-for-global-stocks/"},
+ {title:"الفيدرالي رفع الفايدة لـ 4.00%–4.25% ولمّح لزيادات في 2027", effect:"down", why:"الفايدة العالية بتقوّي الدولار وبتزود تكلفة الاحتفاظ بالذهب.", source:"KPMG", url:"https://kpmg.com/us/en/articles/2026/december-2026-fomc-meeting.html"},
+ {title:"تضخم PCE الأساسي 3.4%، وعائد السندات لعشر سنين حوالي 5%", effect:"down", why:"التضخم العالي بيدعم رفع الفايدة أكتر.", source:"Admiral Markets", url:"https://admiralmarkets.com/analytics/traders-blog/gold-price-today-23-december-2026"},
+ {title:"النفط نزل بعد استبعاد ضربة أمريكية قريبة لإيران", effect:"up", why:"نزول النفط بيهدّي مخاوف التضخم والفايدة.", source:"The Rio Times", url:"https://www.riotimesonline.com/oil-markets-latam-wednesday-december-23-2026/"},
+ {title:"الهجمات على السفن مستمرة في مضيق هرمز", effect:"mixed", why:"الخوف بيدعم الذهب، لكن غلاء النفط بيضغط عليه.", source:"Babypips", url:"https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23"}
+]};
+const EVENTS = [["2027-01-08T13:30Z","NFP"],["2027-01-13T13:30Z","CPI"],["2027-01-14T13:30Z","PPI"],["2027-01-15T13:30Z","RETAIL"],["2027-01-22T03:00Z","BOJ"],["2027-01-27T19:00Z","FOMC"],["2027-01-28T13:30Z","PCE"],["2027-02-04T13:15Z","ECB"],["2027-02-05T13:30Z","NFP"],["2027-02-11T13:30Z","CPI"],["2027-02-12T13:30Z","PPI"],["2027-02-17T13:30Z","RETAIL"],["2027-02-25T13:30Z","PCE"],["2027-03-05T13:30Z","NFP"],["2027-03-10T13:30Z","CPI"],["2027-03-12T13:30Z","PPI"],["2027-03-16T12:30Z","RETAIL"],["2027-03-17T18:00Z","FOMC"],["2027-03-18T03:00Z","BOJ"],["2027-03-18T13:15Z","ECB"],["2027-03-31T12:30Z","PCE"],["2027-04-02T12:30Z","NFP"],["2027-04-13T12:30Z","CPI"],["2027-04-14T12:30Z","PPI"],["2027-04-16T12:30Z","RETAIL"],["2027-04-28T03:00Z","BOJ"],["2027-04-28T18:00Z","FOMC"],["2027-04-29T12:15Z","ECB"],["2027-04-29T12:30Z","PCE"],["2027-05-07T12:30Z","NFP"],["2027-05-12T12:30Z","CPI"],["2027-05-13T12:30Z","PPI"],["2027-05-14T12:30Z","RETAIL"],["2027-05-27T12:30Z","PCE"],["2027-06-04T12:30Z","NFP"],["2027-06-09T18:00Z","FOMC"],["2027-06-10T12:15Z","ECB"],["2027-06-10T12:30Z","CPI"],["2027-06-11T03:00Z","BOJ"],["2027-06-11T12:30Z","PPI"],["2027-06-16T12:30Z","RETAIL"],["2027-06-25T12:30Z","PCE"],["2027-07-02T12:30Z","NFP"],["2027-07-14T12:30Z","CPI"],["2027-07-15T12:30Z","PPI"],["2027-07-16T12:30Z","RETAIL"],["2027-07-22T03:00Z","BOJ"],["2027-07-22T12:15Z","ECB"],["2027-07-28T18:00Z","FOMC"],["2027-07-29T12:30Z","PCE"],["2027-08-06T12:30Z","NFP"],["2027-08-10T12:30Z","PPI"],["2027-08-11T12:30Z","CPI"],["2027-08-16T12:30Z","RETAIL"],["2027-08-25T12:30Z","PCE"],["2027-09-03T12:30Z","NFP"],["2027-09-09T12:15Z","ECB"],["2027-09-10T12:30Z","PPI"],["2027-09-14T12:30Z","CPI"],["2027-09-15T18:00Z","FOMC"],["2027-09-16T12:30Z","RETAIL"],["2027-09-22T03:00Z","BOJ"],["2027-09-30T12:30Z","PCE"],["2027-10-08T12:30Z","NFP"],["2027-10-14T12:30Z","CPI"],["2027-10-15T12:30Z","PPI"],["2027-10-15T12:30Z","RETAIL"],["2027-10-27T18:00Z","FOMC"],["2027-10-28T12:15Z","ECB"],["2027-10-28T12:30Z","PCE"],["2027-10-29T03:00Z","BOJ"],["2027-11-05T12:30Z","NFP"],["2027-11-10T13:30Z","CPI"],["2027-11-12T13:30Z","PPI"],["2027-11-16T13:30Z","RETAIL"],["2027-11-17T19:00Z","FOMC"],["2027-11-24T13:30Z","PCE"],["2027-12-03T13:30Z","NFP"],["2027-12-10T13:30Z","CPI"],["2027-12-15T13:30Z","PPI"],["2027-12-15T13:30Z","RETAIL"],["2027-12-16T13:15Z","ECB"],["2027-12-17T03:00Z","BOJ"],["2027-12-22T13:30Z","PCE"]];
+// [الوقت UTC, الخبر, الفعلي, المتوقع, سعر الذهب قبله, الحركة بعد 5 و30 و60 دقيقة بالدولار]
+const HIST = [["2022-01-07T13:30Z","NFP",199.0,426.0,1788.67,3.91,0.55,3.46],["2022-01-12T13:30Z","CPI",0.6,0.5,1819.06,-0.22,2.17,3.11],["2022-01-13T13:30Z","PPI",0.5,0.5,1820.75,-1.27,1.22,0.26],["2022-01-14T13:30Z","RETAIL",-2.3,0.2,1823.62,2.84,1.83,-1.39],["2022-01-26T19:00Z","FOMC",null,null,1829.06,-2.82,2.9,-9.51],["2022-01-28T13:30Z","PCE",0.5,0.5,1785.37,1.19,1.03,-1.72],["2022-02-04T13:30Z","NFP",467.0,110.0,1812.97,-11.89,-17.55,-13.23],["2022-02-10T13:30Z","CPI",0.6,0.5,1830.04,-5.7,0.42,-3.54],["2022-02-15T13:30Z","PPI",0.8,0.5,1847.52,2.2,2.82,6.25],["2022-02-16T13:30Z","RETAIL",3.3,1.0,1853.58,0.18,5.15,4.73],["2022-02-25T13:30Z","PCE",0.5,0.5,1893.15,0.95,-5.7,-3.23],["2022-03-04T13:30Z","NFP",678.0,407.0,1944.41,1.69,2.49,6.27],["2022-03-10T13:30Z","CPI",0.5,0.5,2002.23,1.15,-5.79,-0.17],["2022-03-15T12:30Z","PPI",0.2,0.6,1922.9,0.53,-1.95,-4.51],["2022-03-16T12:30Z","RETAIL",0.2,0.9,1917.14,-0.09,2.85,1.7],["2022-03-16T18:00Z","FOMC",0.5,0.5,1907.54,5.37,-3.44,8.72],["2022-03-31T12:30Z","PCE",0.4,0.4,1933.54,1.63,0.54,4.85],["2022-04-01T12:30Z","NFP",431.0,492.0,1929.98,-1.09,-2.58,-5.59],["2022-04-12T12:30Z","CPI",0.3,0.5,1955.49,10.11,14.95,16.71],["2022-04-13T12:30Z","PPI",1.0,0.5,1975.61,1.08,1.87,1.64],["2022-04-14T12:30Z","RETAIL",1.1,1.0,1974.35,-1.37,-1.89,0.52],["2022-04-29T12:30Z","PCE",0.3,0.3,1912.49,-0.87,-1.65,-3.66],["2022-05-04T18:00Z","FOMC",1.0,1.0,1866.81,7.19,8.48,18.94],["2022-05-06T12:30Z","NFP",428.0,390.0,1883.9,4.1,-7.4,-3.53],["2022-05-11T12:30Z","CPI",0.6,0.4,1849.52,-4.36,-10.03,0.23],["2022-05-12T12:30Z","PPI",0.4,0.6,1843.98,1.23,1.17,1.07],["2022-05-17T12:30Z","RETAIL",0.6,0.4,1831.22,-2.41,1.16,-3.51],["2022-05-27T12:30Z","PCE",0.3,0.3,1856.77,-3.47,-0.97,3.36],["2022-06-03T12:30Z","NFP",390.0,325.0,1863.45,0.27,-5.11,-2.69],["2022-06-10T12:30Z","CPI",0.6,0.5,1833.51,-4.85,4.72,-0.82],["2022-06-14T12:30Z","PPI",0.5,0.6,1819.84,1.1,0.25,-0.46],["2022-06-15T12:30Z","RETAIL",0.5,0.7,1830.13,3.41,1.48,-2.22],["2022-06-15T18:00Z","FOMC",1.75,1.5,1820.84,-6.99,2.21,9.98],["2022-06-30T12:30Z","PCE",0.3,0.4,1803.17,5.69,19.44,15.18],["2022-07-08T12:30Z","NFP",372.0,260.0,1740.75,1.24,-2.24,0.93],["2022-07-13T12:30Z","CPI",0.7,0.5,1729.3,-13.4,-16.69,-11.52],["2022-07-14T12:30Z","PPI",0.4,0.5,1712.5,-0.19,-3.15,-6.53],["2022-07-15T12:30Z","RETAIL",1.0,0.7,1704.46,-3.31,3.0,1.92],["2022-07-27T18:00Z","FOMC",2.5,2.5,1721.54,3.27,3.83,13.27],["2022-07-29T12:30Z","PCE",0.6,0.5,1761.42,-4.51,-4.1,-2.67],["2022-08-05T12:30Z","NFP",528.0,250.0,1788.57,-11.07,-19.47,-18.04],["2022-08-10T12:30Z","CPI",0.3,0.5,1790.01,11.98,7.38,6.45],["2022-08-11T12:30Z","PPI",0.2,0.4,1797.39,-3.32,-0.6,-3.4],["2022-08-17T12:30Z","RETAIL",0.4,-0.1,1768.29,-2.52,3.23,5.1],["2022-08-26T12:30Z","PCE",0.1,0.2,1746.7,2.21,-0.77,4.38],["2022-09-02T12:30Z","NFP",315.0,295.0,1705.09,4.36,3.68,5.38],["2022-09-13T12:30Z","CPI",0.6,0.3,1730.9,-15.79,-27.03,-29.37],["2022-09-14T12:30Z","PPI",0.4,0.3,1703.48,0.06,2.35,0.36],["2022-09-15T12:30Z","RETAIL",-0.3,0.0,1685.21,-1.01,2.35,-1.97],["2022-09-21T18:00Z","FOMC",3.25,3.25,1668.51,-9.92,-3.19,17.43],["2022-09-30T12:30Z","PCE",0.6,0.5,1666.39,1.88,-1.88,-2.3],["2022-10-07T12:30Z","NFP",263.0,248.0,1710.17,-1.08,-12.23,-8.84],["2022-10-12T12:30Z","PPI",0.3,0.3,1670.52,-3.53,1.15,-0.33],["2022-10-13T12:30Z","CPI",0.6,0.4,1674.25,-15.87,-19.65,-26.15],["2022-10-14T12:30Z","RETAIL",0.1,-0.1,1653.11,2.4,10.17,1.53],["2022-10-28T12:30Z","PCE",0.5,0.5,1645.56,4.35,-2.29,-2.39],["2022-11-02T18:00Z","FOMC",4.0,4.0,1650.2,10.79,14.57,-0.68],["2022-11-04T12:30Z","NFP",261.0,197.0,1650.25,-1.45,9.37,14.37],["2022-11-10T13:30Z","CPI",0.3,0.5,1711.87,18.44,21.2,28.27],["2022-11-15T13:30Z","PPI",0.0,0.3,1775.45,10.33,1.7,0.25],["2022-11-16T13:30Z","RETAIL",1.3,0.5,1780.88,-3.65,-1.73,-3.72],["2022-12-01T13:30Z","PCE",0.2,0.3,1787.86,1.86,1.58,11.5],["2022-12-02T13:30Z","NFP",263.0,200.0,1798.28,-11.26,-12.67,-12.47],["2022-12-09T13:30Z","PPI",0.4,0.2,1801.38,-2.47,-3.38,-4.03],["2022-12-13T13:30Z","CPI",0.2,0.3,1790.17,12.65,20.85,28.44],["2022-12-14T19:00Z","FOMC",4.5,4.5,1809.76,-7.8,-7.29,-4.57],["2022-12-15T13:30Z","RETAIL",-0.2,0.2,1774.5,2.32,1.93,6.66],["2022-12-23T13:30Z","PCE",0.2,0.2,1798.77,-3.0,-4.51,-5.19],["2023-01-06T13:30Z","NFP",223.0,200.0,1835.92,3.92,15.98,10.02],["2023-01-12T13:30Z","CPI",0.3,0.3,1887.1,6.82,12.46,5.04],["2023-01-18T13:30Z","PPI",0.1,0.1,1918.09,1.76,3.27,4.56],["2023-01-18T13:30Z","RETAIL",-1.1,-0.5,1918.09,1.76,3.27,4.56],["2023-01-27T13:30Z","PCE",0.3,0.3,1932.5,1.68,-3.64,-4.85],["2023-02-01T19:00Z","FOMC",4.75,4.75,1927.79,-3.96,-2.86,15.18],["2023-02-03T13:30Z","NFP",517.0,193.0,1913.72,-17.08,-26.94,-32.82],["2023-02-14T13:30Z","CPI",0.4,0.4,1860.31,5.07,2.08,-10.99],["2023-02-15T13:30Z","RETAIL",2.3,0.9,1835.57,-2.71,-0.87,-1.11],["2023-02-16T13:30Z","PPI",0.5,0.3,1836.44,-1.46,-5.62,-4.71],["2023-02-24T13:30Z","PCE",0.6,0.4,1816.46,-0.05,-0.87,-5.16],["2023-03-10T13:30Z","NFP",311.0,224.0,1833.66,6.15,8.84,15.84],["2023-03-14T12:30Z","CPI",0.5,0.4,1906.06,-0.19,3.96,1.76],["2023-03-15T12:30Z","PPI",0.0,0.4,1919.24,3.48,8.58,4.68],["2023-03-15T12:30Z","RETAIL",-0.1,-0.1,1919.24,3.48,8.58,4.68],["2023-03-22T18:00Z","FOMC",5.0,5.0,1946.13,17.32,13.81,24.73],["2023-03-31T12:30Z","PCE",0.3,0.4,1977.42,8.62,2.21,3.28],["2023-04-07T12:30Z","NFP",236.0,228.0,null,null,null,null],["2023-04-12T12:30Z","CPI",0.4,0.4,2007.26,18.1,14.95,10.82],["2023-04-13T12:30Z","PPI",-0.1,0.2,2028.67,0.61,16.34,13.12],["2023-04-14T12:30Z","RETAIL",-0.8,-0.4,2036.6,-7.47,-11.95,-12.58],["2023-04-28T12:30Z","PCE",0.3,0.3,1980.81,1.11,3.4,7.66],["2023-05-03T18:00Z","FOMC",5.25,5.25,2023.57,5.94,-1.43,-0.64],["2023-05-05T12:30Z","NFP",253.0,181.0,2033.56,-6.75,-23.21,-25.39],["2023-05-10T12:30Z","CPI",0.4,0.3,2029.97,11.17,15.52,3.95],["2023-05-11T12:30Z","PPI",0.2,0.2,2033.74,2.07,3.72,-5.79],["2023-05-16T12:30Z","RETAIL",0.4,0.5,2006.05,-1.45,5.98,2.17],["2023-05-26T12:30Z","PCE",0.4,0.3,1952.34,-6.35,-5.01,-3.77],["2023-06-02T12:30Z","NFP",339.0,193.0,1978.9,-1.12,-7.94,-2.77],["2023-06-13T12:30Z","CPI",0.4,0.4,1960.01,7.28,1.35,0.47],["2023-06-14T12:30Z","PPI",0.2,0.2,1948.77,3.21,8.43,7.72],["2023-06-14T18:00Z","FOMC",5.25,5.25,1953.46,-7.58,-8.69,-3.44],["2023-06-15T12:30Z","RETAIL",0.1,0.1,1927.22,3.95,6.25,14.13],["2023-06-30T12:30Z","PCE",0.3,0.3,1906.6,3.17,4.44,7.08],["2023-07-07T12:30Z","NFP",209.0,224.0,1921.29,5.09,-2.46,-0.19],["2023-07-12T12:30Z","CPI",0.2,0.3,1934.93,9.22,8.26,16.26],["2023-07-13T12:30Z","PPI",0.1,0.2,1959.03,-3.4,-1.47,0.43],["2023-07-18T12:30Z","RETAIL",0.2,0.4,1966.86,-3.98,1.86,1.96],["2023-07-26T18:00Z","FOMC",5.5,5.5,1969.28,1.23,-1.57,7.98],["2023-07-28T12:30Z","PCE",0.2,0.2,1956.16,1.61,-0.51,-1.23],["2023-08-04T12:30Z","NFP",187.0,205.0,1931.96,1.34,7.07,9.67],["2023-08-10T12:30Z","CPI",0.2,0.2,1923.5,2.1,2.74,-3.09],["2023-08-11T12:30Z","PPI",0.3,0.2,1919.96,-3.38,-3.92,-5.05],["2023-08-15T12:30Z","RETAIL",1.0,0.4,1903.01,-1.67,0.4,1.24],["2023-08-31T12:30Z","PCE",0.2,0.2,1946.41,-0.35,-0.63,-2.87],["2023-09-01T12:30Z","NFP",187.0,169.0,1945.42,5.45,4.58,2.91],["2023-09-13T12:30Z","CPI",0.3,0.2,1911.66,-3.78,0.62,1.86],["2023-09-14T12:30Z","PPI",0.2,0.2,1907.7,-5.14,-3.27,-5.28],["2023-09-14T12:30Z","RETAIL",0.6,0.4,1907.7,-5.14,-3.27,-5.28],["2023-09-20T18:00Z","FOMC",5.5,5.5,1946.02,-4.74,-3.11,-5.64],["2023-09-29T12:30Z","PCE",0.1,0.2,1870.12,-1.04,3.73,4.56],["2023-10-06T12:30Z","NFP",336.0,171.0,1819.58,-8.5,-4.51,4.38],["2023-10-11T12:30Z","PPI",0.3,0.2,1870.73,-0.24,2.08,0.83],["2023-10-12T12:30Z","CPI",0.3,0.3,1884.29,-3.44,-5.18,-7.77],["2023-10-17T12:30Z","RETAIL",0.6,0.2,1926.59,-6.22,-0.59,-3.28],["2023-10-27T12:30Z","PCE",0.3,0.3,1983.41,1.67,-3.01,-1.66],["2023-11-01T18:00Z","FOMC",5.5,5.5,1977.58,1.2,1.01,-2.69],["2023-11-03T12:30Z","NFP",150.0,178.0,1988.62,11.18,11.54,0.49],["2023-11-14T13:30Z","CPI",0.2,0.3,1945.62,11.34,8.72,14.15],["2023-11-15T13:30Z","PPI",0.0,0.3,1971.35,-3.42,-5.71,-8.09],["2023-11-15T13:30Z","RETAIL",0.1,-0.1,1971.35,-3.42,-5.71,-8.09],["2023-11-30T13:30Z","PCE",0.2,0.2,2041.5,-2.4,-4.68,-3.53],["2023-12-08T13:30Z","NFP",199.0,184.0,2027.5,-9.66,-8.89,-21.41],["2023-12-12T13:30Z","CPI",0.3,0.3,1990.64,-1.89,-6.18,-6.95],["2023-12-13T13:30Z","PPI",0.0,0.2,1981.87,2.43,2.61,1.38],["2023-12-13T19:00Z","FOMC",5.5,5.5,1982.22,13.67,23.86,31.46],["2023-12-14T13:30Z","RETAIL",0.2,-0.1,2033.26,-3.25,4.01,4.22],["2023-12-22T13:30Z","PCE",0.1,0.2,2061.53,-2.02,5.67,6.05],["2024-01-05T13:30Z","NFP",216.0,168.0,2039.46,-10.11,0.51,7.43],["2024-01-11T13:30Z","CPI",0.3,0.3,2037.12,-4.66,-7.74,-7.69],["2024-01-12T13:30Z","PPI",0.0,0.2,2048.56,3.79,7.57,9.23],["2024-01-17T13:30Z","RETAIL",0.4,0.2,2025.26,-3.55,-2.83,-3.66],["2024-01-26T13:30Z","PCE",0.2,0.2,2022.24,-1.15,2.47,-0.62],["2024-01-31T19:00Z","FOMC",5.5,5.5,2045.76,-1.13,-3.34,-0.93],["2024-02-02T13:30Z","NFP",353.0,187.0,2052.26,-10.82,-20.51,-22.02],["2024-02-13T13:30Z","CPI",0.4,0.3,2029.62,-14.0,-25.25,-28.31],["2024-02-15T13:30Z","RETAIL",-0.6,0.2,1998.81,-2.86,5.03,5.32],["2024-02-16T13:30Z","PPI",0.5,0.1,2006.64,-7.93,-5.15,-8.94],["2024-02-29T13:30Z","PCE",0.4,0.4,2032.14,5.68,15.53,15.9],["2024-03-08T13:30Z","NFP",275.0,198.0,2165.18,13.08,6.0,4.39],["2024-03-12T12:30Z","CPI",0.4,0.3,2170.13,0.27,-0.31,-5.5],["2024-03-14T12:30Z","PPI",0.3,0.2,2167.39,-2.93,-4.6,-3.71],["2024-03-14T12:30Z","RETAIL",0.3,0.5,2167.39,-2.93,-4.6,-3.71],["2024-03-20T18:00Z","FOMC",5.5,5.5,2157.34,13.45,11.6,24.61],["2024-03-29T12:30Z","PCE",0.3,0.3,null,null,null,null],["2024-04-05T12:30Z","NFP",303.0,212.0,2296.14,-9.98,-5.27,-0.58],["2024-04-10T12:30Z","CPI",0.4,0.3,2349.84,-20.13,-11.42,-23.41],["2024-04-11T12:30Z","PPI",0.2,0.2,2334.85,8.09,6.56,7.83],["2024-04-15T12:30Z","RETAIL",1.1,0.5,2357.1,-4.11,0.27,-2.85],["2024-04-26T12:30Z","PCE",0.3,0.3,2343.06,2.95,1.75,-1.04],["2024-05-01T18:00Z","FOMC",5.5,5.5,2298.9,7.22,14.58,26.23],["2024-05-03T12:30Z","NFP",175.0,238.0,2295.44,19.8,9.31,5.46],["2024-05-14T12:30Z","PPI",0.5,0.2,2343.66,-2.38,4.56,4.86],["2024-05-15T12:30Z","CPI",0.3,0.3,2360.9,9.9,11.71,6.02],["2024-05-15T12:30Z","RETAIL",0.2,0.2,2360.9,9.9,11.71,6.02],["2024-05-31T12:30Z","PCE",0.2,0.3,2343.28,6.02,11.55,10.82],["2024-06-07T12:30Z","NFP",272.0,182.0,2333.24,-12.86,-13.89,-7.87],["2024-06-12T12:30Z","CPI",0.2,0.3,2314.46,10.57,21.55,25.82],["2024-06-12T18:00Z","FOMC",5.5,5.5,2334.54,-4.88,-3.73,-11.75],["2024-06-13T12:30Z","PPI",0.0,0.3,2307.55,12.4,15.83,11.48],["2024-06-18T12:30Z","RETAIL",-0.1,0.2,2312.46,4.57,1.5,5.0],["2024-06-28T12:30Z","PCE",0.1,0.1,2333.42,3.53,2.1,-1.87],["2024-07-05T12:30Z","NFP",206.0,191.0,2365.93,4.69,6.22,8.57],["2024-07-11T12:30Z","CPI",0.1,0.2,2377.76,21.96,28.54,30.6],["2024-07-12T12:30Z","PPI",0.4,0.2,2403.12,-7.2,-5.25,-1.78],["2024-07-16T12:30Z","RETAIL",0.4,0.1,2443.78,-4.77,-11.18,-5.61],["2024-07-26T12:30Z","PCE",0.2,0.2,2372.95,2.2,4.59,6.15],["2024-07-31T18:00Z","FOMC",5.5,5.5,2424.9,-0.26,0.21,8.93],["2024-08-02T12:30Z","NFP",114.0,176.0,2455.7,17.81,17.23,10.45],["2024-08-13T12:30Z","PPI",0.0,0.2,2464.95,5.47,2.94,2.46],["2024-08-14T12:30Z","CPI",0.2,0.2,2472.2,-6.56,-3.39,-21.3],["2024-08-15T12:30Z","RETAIL",0.4,0.1,2466.73,-7.63,-25.61,-15.75],["2024-08-30T12:30Z","PCE",0.2,0.2,2523.33,-3.32,-3.58,-7.92],["2024-09-06T12:30Z","NFP",142.0,164.0,2516.1,8.39,6.2,-7.42],["2024-09-11T12:30Z","CPI",0.3,0.2,2518.43,-7.05,-10.17,-10.77],["2024-09-12T12:30Z","PPI",0.3,0.2,2520.29,4.19,8.61,19.31],["2024-09-17T12:30Z","RETAIL",0.1,0.2,2576.77,-3.16,1.04,-0.21],["2024-09-18T18:00Z","FOMC",5.0,5.25,2566.93,16.1,27.52,8.69],["2024-09-27T12:30Z","PCE",0.1,0.2,2664.13,5.53,6.01,1.99],["2024-10-04T12:30Z","NFP",254.0,147.0,2656.87,-15.68,-18.02,-5.37],["2024-10-10T12:30Z","CPI",0.3,0.2,2612.19,8.72,12.88,5.49],["2024-10-11T12:30Z","PPI",0.2,0.2,2645.33,3.43,-2.25,1.61],["2024-10-17T12:30Z","RETAIL",0.5,0.1,2679.44,-3.11,1.24,3.71],["2024-10-31T12:30Z","PCE",0.3,0.3,2777.49,-0.45,-3.89,-10.23],["2024-11-01T12:30Z","NFP",12.0,106.0,2750.21,6.15,3.64,3.48],["2024-11-07T19:00Z","FOMC",4.75,4.75,2695.01,-5.48,-4.46,-0.69],["2024-11-13T13:30Z","CPI",0.3,0.3,2608.43,3.81,3.97,4.88],["2024-11-14T13:30Z","PPI",0.3,0.3,2555.6,0.26,1.63,7.4],["2024-11-15T13:30Z","RETAIL",0.1,0.3,2570.75,-5.6,-5.41,2.43],["2024-11-27T15:00Z","PCE",0.3,0.3,2651.16,-9.42,-8.71,-8.43],["2024-12-06T13:30Z","NFP",227.0,218.0,2635.72,1.21,0.02,-5.87],["2024-12-11T13:30Z","CPI",0.3,0.3,2693.71,5.69,7.25,7.01],["2024-12-12T13:30Z","PPI",0.2,0.2,2707.42,0.17,-9.78,-22.08],["2024-12-17T13:30Z","RETAIL",0.2,0.4,2642.86,-2.44,-5.81,-1.82],["2024-12-18T19:00Z","FOMC",4.5,4.5,2636.47,-10.41,-16.58,-32.01],["2024-12-20T13:30Z","PCE",0.1,0.2,2601.0,5.6,8.67,14.26],["2025-01-10T13:30Z","NFP",256.0,164.0,2677.18,-10.42,5.48,12.01],["2025-01-14T13:30Z","PPI",0.0,0.2,2666.44,0.89,-3.49,-5.38],["2025-01-15T13:30Z","CPI",0.2,0.3,2683.21,4.39,10.58,6.37],["2025-01-16T13:30Z","RETAIL",0.4,0.5,2710.17,3.33,5.26,6.1],["2025-01-29T19:00Z","FOMC",4.5,4.5,2750.33,-3.41,-4.5,4.89],["2025-01-31T13:30Z","PCE",0.2,0.2,2805.15,0.6,1.22,2.47],["2025-02-07T13:30Z","NFP",143.0,169.0,2864.02,-3.41,-1.4,9.44],["2025-02-12T13:30Z","CPI",0.4,0.3,2876.94,-9.75,7.87,18.61],["2025-02-13T13:30Z","PPI",0.3,0.3,2911.56,3.37,-2.98,-2.14],["2025-02-14T13:30Z","RETAIL",-0.4,0.3,2927.75,4.7,-7.22,-0.99],["2025-02-28T13:30Z","PCE",0.3,0.3,2857.14,-1.12,-8.68,-10.36],["2025-03-07T13:30Z","NFP",151.0,159.0,2911.38,8.07,2.36,5.73],["2025-03-12T12:30Z","CPI",0.2,0.3,2914.31,6.67,3.16,-3.41],["2025-03-13T12:30Z","PPI",-0.1,0.3,2943.69,-0.53,-1.22,1.29],["2025-03-17T12:30Z","RETAIL",0.3,0.3,2993.03,-1.8,-5.88,-5.58],["2025-03-19T18:00Z","FOMC",4.5,4.5,3030.79,5.55,6.9,16.08],["2025-03-28T12:30Z","PCE",0.4,0.3,3076.06,2.09,1.4,0.67],["2025-04-04T12:30Z","NFP",228.0,137.0,3096.34,-3.82,-25.16,-20.59]];
+const K = {
+ CPI:{name:"التضخم (CPI)",full:"التضخم الأساسي الشهري (Core CPI m/m) %",after:30,strong:1,ex:["0.4","0.3"],max:5},
+ NFP:{name:"الوظائف (NFP)",full:"الوظائف الأمريكية (NFP) بالألف",after:30,strong:1,ex:["228","140"],max:3000},
+ FOMC:{name:"الفيدرالي (FOMC)",full:"قرار فايدة الفيدرالي %",after:90,strong:1},
+ PCE:{name:"الإنفاق (PCE)",full:"تضخم الإنفاق الأساسي الشهري (Core PCE m/m) %",after:30,ex:["0.4","0.3"],max:5},
+ PPI:{name:"أسعار المنتجين (PPI)",full:"أسعار المنتجين الأساسية الشهرية (Core PPI m/m) %",after:15,ex:["0.4","0.3"],max:8},
+ RETAIL:{name:"مبيعات التجزئة",full:"مبيعات التجزئة الأساسية الشهرية (Core Retail Sales m/m) %",after:15,ex:["0.5","0.3"],max:20},
+ ECB:{name:"المركزي الأوروبي",after:75},
+ BOJ:{name:"بنك اليابان",after:90,before:60,about:1}
+};
+const CALC = ["CPI","NFP","PCE","PPI","RETAIL"], LAST = Date.UTC(2028,0,1);
+const EFFECT = {up:["▲ بيدعم الذهب","up"],down:["▼ بيضغط على الذهب","down"],mixed:["◆ تأثير مش محسوم",""]};
+
+const $ = id => document.getElementById(id);
+const el = (tag,text,cls,...kids) => {const n=document.createElement(tag); if(text!=null)n.textContent=text; if(cls)n.className=cls; n.append(...kids); return n};
+const fmt = (o,t) => new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:"Asia/Dubai",...o}).format(t);
+const time = t => fmt({hour:"numeric",minute:"2-digit"},t).replace(/\s/g,"\u00a0");
+const day = t => fmt({day:"numeric",month:"long",year:"numeric"},t);
+const count = (n,one,two,few,many) => n===1?one:n===2?two:n+" "+(n%100>=3&&n%100<=10?few:many);
+const cases = n => count(n,"حالة واحدة","حالتين","حالات","حالة");
+const times = n => n===0?"ولا مرة":count(n,"مرة واحدة","مرتين","مرات","مرة");
+const events = EVENTS.map(([iso,k]) => {const t=Date.parse(iso); return {t,k,from:t-(K[k].before||5)*6e4,to:t+K[k].after*6e4}});
+const hist = HIST.map(([iso,k,a,f,base,...m]) => ({t:Date.parse(iso),k,a,f,base,m}));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const group = (box,items,value,pick) => {box.replaceChildren(...items.map(([k,label])=>{const b=el("button",label); b.type="button"; b.setAttribute("aria-pressed",k===value);
+  b.onclick=()=>{for(const x of box.children)x.setAttribute("aria-pressed",x===b); pick(k)}; return b}))};
+
+// ===== أقسام الصفحة =====
+const TABS=[["result","النتيجة"],["review","المراجعة"],["dates","المواعيد"],["log","سجلي"],["news","الأخبار"]];
+function show(id){for(const [k] of TABS)$("p-"+k).hidden=k!==id; [...$("tabs").children].forEach((b,i)=>TABS[i][0]===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); scrollTo(0,0); if(id==="log")drawLog()}
+$("tabs").append(...TABS.map(([k,l])=>{const b=el("button",l); b.onclick=()=>show(k); return b}));
+
+// ===== العداد =====
+function span(ms){
+  const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),p=x=>String(x).padStart(2,"0");
+  if(d) return count(d,"يوم","يومين","أيام","يوم")+(h?" و"+count(h,"ساعة","ساعتين","ساعات","ساعة"):"");
+  return (h?h+":"+p(m):m)+":"+p(s%60);
+}
+function tick(){
+  const now=Date.now(),live=events.filter(e=>now>=e.from&&now<e.to).sort((a,b)=>b.to-a.to)[0],e=live||events.find(e=>e.from>now);
+  $("clock").textContent=fmt({weekday:"long",day:"numeric",month:"long"},now)+" "+time(now);
+  $("now").classList.toggle("stop",!!live||!e||now>=LAST);
+  $("rail").hidden=!e;
+  if(!e){$("state").textContent="✖ المواعيد خلصت"; $("left").textContent="حدّث الملف"; $("what").textContent="المواعيد بتغطي سنة 2027 بس."; return}
+  const name=K[e.k].name,ab=K[e.k].about?"حوالي ":"";
+  $("state").textContent=live?"✖ وقت خبر، بلاش دخول جديد":"✔ مفيش خبر مهم دلوقتي";
+  $("left").textContent=span((live?e.to:e.t)-now);
+  $("what").textContent=live?"باقي على نهاية فترة "+name:"باقي على "+name+"، "+fmt({weekday:"long",day:"numeric",month:"long"},e.t)+" الساعة "+ab+time(e.t);
+  $("r1").textContent="وقف الدخول "+time(e.from);
+  $("r2").textContent="الخبر "+ab+time(e.t)+"، وفترة الخطر لحد "+time(e.to);
+  ring(now);
+}
+
+// ===== حساب التاريخ =====
+const sd = {}; for(const k of CALC){const v=hist.filter(h=>h.k===k&&h.a!=null&&h.f!=null).map(h=>h.a-h.f),m=v.reduce((a,b)=>a+b,0)/v.length; sd[k]=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)}
+const side = (k,a,f) => a==null||f==null?null:!sd[k]?Math.sign(+(a-f).toFixed(4)):Math.abs(a-f)/sd[k]<.5?0:Math.sign(a-f);   // 1 أعلى، -1 أقل، 0 قريب
+const quant = (v,q) => {const s=[...v].sort((a,b)=>a-b),i=(s.length-1)*q,l=Math.floor(i); return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(i-l)};
+function wilsonLow(k,n){const z=1.96,p=k/n; return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n)}
+function past(k,s){
+  const r=hist.filter(h=>h.k===k&&side(k,h.a,h.f)===s&&h.m[0]!=null&&h.m[2]!=null),dir=-s;
+  const h=[0,1,2].map(i=>{const v=r.filter(x=>x.m[i]!=null).map(x=>x.m[i]/x.base*100); return {n:v.length,hit:v.filter(x=>x*dir>0).length,lo:v.length<8?Math.min(...v):quant(v,.25),hi:v.length<8?Math.max(...v):quant(v,.75)}});
+  const late=r.map(x=>dir*((x.base+x.m[2])/(x.base+x.m[0])-1)*100),hit=late.filter(x=>x>0).length;
+  return {n:r.length,dir,h,late:{hit,n:late.length,avg:late.reduce((a,b)=>a+b,0)/late.length}};
+}
+const num = s => {s=s.trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/[−–]/g,"-").replace(/[%kK٪\s]/g,"").replace(/^(-?\d{1,3}),(\d{3}(\.\d+)?)$/,"$1$2").replace(",","."); return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN};
+const signed = (v,d=1) => (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d);
+const ltr = t => {const b=el("bdi",t,"num"); b.dir="ltr"; return b};
+
+for(const k of CALC){const o=el("option",K[k].full); o.value=k; $("ev").append(o)}
+$("ev").onchange=()=>{[$("act").placeholder,$("fc").placeholder]=K[$("ev").value].ex; $("act").value=$("fc").value=""; $("result").replaceChildren()}; $("ev").onchange();
+
+$("calc").onsubmit=e=>{
+  e.preventDefault();
+  const k=$("ev").value,a=num($("act").value),f=num($("fc").value),pxText=$("px").value.trim(),px=pxText?num(pxText):null,r=$("result");
+  if(isNaN(a)||isNaN(f)) return r.replaceChildren(el("p","اكتب الفعلي والمتوقع الأول، زي "+K[k].ex.join(" و")+"."));
+  if(Math.max(Math.abs(a),Math.abs(f))>K[k].max) return r.replaceChildren(el("p",k==="NFP"?"اكتب الوظائف بالألف: 228 مش 228000.":"الرقم كبير على نسبة شهرية. استخدم رقم m/m مش y/y."));
+  if(px!==null&&!(px>=500&&px<=20000)) return r.replaceChildren(el("p","راجع سعر الذهب، زي 3640.5، أو سيبه فاضي."));
+  const s=side(k,a,f),save=el("button","احفظ في سجلي"); save.style.marginTop="1rem";
+  save.onclick=()=>{const L=store.get("goldlog",mem); L.unshift({id:Date.now(),k,a,f,s,px,after:null}); mem=L; saved=store.set("goldlog",L); save.textContent="اتحفظ في سجلي ✔"; save.disabled=true};
+  if(s===0) return r.replaceChildren(el("p","◆ النتيجة قريبة من المتوقع","answer"),el("p","المفاجأة صغيرة، فمفيش اتجاه واضح للذهب من الخبر ده."),save);
+  const p=past(k,s),up=p.dir>0,arrow=up?"▲":"▼",verb=up?"طلع":"نزل",cls=up?"up":"down";
+  const tb=el("tbody"),head=el("tr",null,null,el("th","بعد الخبر بـ"),el("th","الذهب "+verb),el("th",px?"المدى المعتاد للسعر":"المدى المعتاد"));
+  ["5 دقايق","30 دقيقة","ساعة"].forEach((label,i)=>{const h=p.h[i],v=x=>px?(px*(1+x/100)).toFixed(0):signed(x,2)+"%";
+    tb.append(el("tr",null,null,el("td",label),el("td",h.hit+" من "+h.n),el("td",null,null,ltr(v(h.lo)+(px?" – ":" , ")+v(h.hi)))))});
+  const proven=wilsonLow(p.late.hit,p.late.n)>.5;
+  const cur=el("tbody",null,null,...[["الدولار",s],["EURUSD",-s],["GBPUSD",-s],["USDJPY",s]].map(([n,d])=>el("tr",null,null,el("td",n),el("td",d>0?"▲ أقرب للطلوع":"▼ أقرب للنزول",d>0?"up":"down"))));
+  r.replaceChildren(
+    el("p",arrow+" الذهب أقرب "+(up?"للطلوع":"للنزول"),"answer "+cls),
+    el("p","النتيجة "+(s>0?"أعلى":"أقل")+" من المتوقع. ده اللي حصل في "+cases(p.n)+" زيها:"),
+    el("table",null,null,el("thead",null,null,head),tb),
+    el("p",p.n<8?"المدى هنا هو أقل وأعلى حركة، والعدد قليل جدًا.":"المدى المعتاد هو اللي حصل في نص الحالات تقريبًا.","note"),
+    el("div",null,"verdict",el("p",proven?"الدخول المتأخر كان له أفضلية":"مفيش أفضلية مثبتة للدخول بعد الخبر","state"),
+      el("p","اللي دخل بعد 5 دقايق وخرج بعد ساعة، الحركة كملت معاه "+times(p.late.hit)+" من "+p.late.n+"، بمتوسط "),ltr(signed(p.late.avg,2)+"%"),document.createTextNode(" قبل السبريد والعمولة.")),
+    el("h3","العملات"),el("table",null,null,cur),
+    el("p","اتجاه العملات من المنطق الاقتصادي المعتاد، مش محسوب من بيانات قديمة.","note"),save);
+};
+
+// ===== المراجعة =====
+for(const k of ["CPI","NFP","PCE","PPI","RETAIL","FOMC"]){const o=el("option",K[k].full); o.value=k; $("rev").append(o)}
+let rside="all"; group($("revside"),[["all","الكل"],[1,"أعلى من المتوقع"],[-1,"أقل من المتوقع"],[0,"قريب"]],rside,k=>{rside=k; review()});
+$("rev").onchange=()=>review();
+const val = (k,v) => v==null?"أقل من 0.25%":k==="NFP"?v+" ألف":v+"%";
+function review(){
+  const k=$("rev").value,rows=hist.filter(h=>h.k===k&&(rside==="all"||side(k,h.a,h.f)===rside)).reverse(),sum=[];
+  if(k!=="FOMC") for(const s of [1,-1]) if(rside==="all"||rside===s){const p=past(k,s),up=p.dir>0; if(p.n) sum.push(el("p",(s>0?"أعلى من المتوقع: ":"أقل من المتوقع: ")+"الذهب "+(up?"▲ طلع ":"▼ نزل ")+p.h[0].hit+" من "+p.n+" بعد 5 دقايق، و"+p.h[2].hit+" بعد ساعة."))}
+  if(k==="FOMC") sum.push(el("p","قرارات الفيدرالي غالبًا بتيجي زي المتوقع، والحركة بتيجي من الكلام والمؤتمر الصحفي بعد 30 دقيقة."));
+  $("revsum").replaceChildren(...sum);
+  $("revlist").replaceChildren(...(rows.length?rows:[]).map(h=>{
+    const s=side(k,h.a,h.f),word=s==null?"":s>0?"أعلى":s<0?"أقل":k==="FOMC"?"زي المتوقع":"قريب";
+    return el("li",null,null,el("div",null,"head",el("h3",day(h.t)),el("span",word)),
+      el("p","الفعلي "+val(k,h.a)+"، والمتوقع "+val(k,h.f),"lead"),
+      el("div",null,"moves",...["5 دقايق","30 دقيقة","ساعة"].map((l,i)=>{const m=h.m[i]; return el("span",null,null,el("small",l),
+        m==null?el("span","السوق مقفول"):el("b",(m>0?"▲ ":m<0?"▼ ":"◆ ")+Math.abs(m).toFixed(1)+"$",m>0?"up":m<0?"down":""))})))}));
+  if(!rows.length) $("revlist").replaceChildren(el("li","مفيش نتايج من النوع ده للخبر المختار."));
+}
+
+// ===== المواعيد والمنبه =====
+let chosen="STRONG"; const match = e => chosen==="ALL"||(chosen==="STRONG"?K[e.k].strong:e.k===chosen);
+group($("pick"),[["STRONG","الأقوى"],["ALL","الكل"],...Object.keys(K).map(k=>[k,K[k].name])],chosen,k=>{chosen=k; list()});
+function list(){
+  const now=Date.now(),out=[]; let month="",ul;
+  for(const e of events){
+    if(e.to<now||!match(e)) continue;
+    const m=fmt({month:"long"},e.t); if(m!==month){month=m; ul=el("ul",null,"dates"); out.push(el("h3",m,"month"),ul)}
+    const n=el("span",K[e.k].name); if(e.k==="FOMC"&&new Date(e.t).getUTCMonth()===9) n.append(el("small","اجتماع استراتيجية، من غير قرار فايدة مقرر"));
+    if(K[e.k].about) n.append(el("small","الميعاد تقريبي"));
+    ul.append(el("li",null,null,el("span",fmt({weekday:"short",day:"numeric"},e.t),"num"),n,el("span",time(e.t),"num")));
+  }
+  $("list").replaceChildren(...(out.length?out:[el("p","مفيش مواعيد باقية من النوع ده في 2027.")]));
+}
+function calendar(lead){
+  const z=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,"");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//gold-news//AR","CALSCALE:GREGORIAN",...events.filter(e=>e.t>Date.now()&&match(e)).flatMap(e=>["BEGIN:VEVENT","UID:"+e.k+"-"+z(e.t)+"@gold-news","DTSTAMP:"+z(Date.now()),"DTSTART:"+z(e.t),"DTEND:"+z(e.to),"SUMMARY:خبر "+K[e.k].name,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:خبر "+K[e.k].name,"TRIGGER:-PT"+lead+"M","END:VALARM","END:VEVENT"]),"END:VCALENDAR",""].join("\r\n");
+}
+$("ics").onclick=()=>{const a=el("a"); a.href=URL.createObjectURL(new Blob([calendar($("lead").value)],{type:"text/calendar"})); a.download="gold-news.ics"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+let audio=null,lock=null; const rung=new Set();
+function beep(){if(!audio)return; for(let i=0;i<6;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.5; o.frequency.value=i%2?660:880; g.gain.setValueAtTime(.4,t); g.gain.exponentialRampToValueAtTime(.001,t+.4); o.connect(g).connect(audio.destination); o.start(t); o.stop(t+.45)} if(navigator.vibrate)navigator.vibrate([400,200,400,200,400])}
+function ring(now){if(!audio)return; for(const e of events)for(const m of [15,5]){const at=e.t-m*6e4,id=e.k+e.t+m; if(now>=at&&now<at+6e4&&!rung.has(id)){rung.add(id); beep(); $("bellnote").textContent="🔔 "+K[e.k].name+" الساعة "+time(e.t)}}}
+async function wake(){try{lock=await navigator.wakeLock.request("screen")}catch(e){lock=null}}
+$("bell").onclick=async()=>{
+  if(audio){audio.close(); audio=null; if(lock)lock.release(); lock=null}
+  else{const A=window.AudioContext||window.webkitAudioContext; if(!A){$("bellnote").textContent="المتصفح ده مش بيدعم الجرس. استخدم ملف التقويم."; return} audio=new A(); await audio.resume(); beep(); await wake()}
+  $("bell").setAttribute("aria-pressed",!!audio); $("bell").textContent=audio?"✔ الجرس شغال، اضغط لإيقافه":"شغّل جرس الصفحة"};
+document.addEventListener("visibilitychange",()=>{if(audio&&document.visibilityState==="visible"){audio.resume(); wake()}});
+
+// ===== السجل =====
+let mem=[],saved=true;
+function drawLog(){
+  const L=store.get("goldlog",mem),done=L.filter(x=>x.px&&x.after&&x.s),ok=done.filter(x=>(x.after-x.px)*-x.s>0).length;
+  $("logsum").textContent=!L.length?"السجل فاضي. حلّل نتيجة خبر واضغط «احفظ في سجلي».":done.length?"الذهب مشي في الاتجاه المتوقع "+times(ok)+" من "+done.length+".":"اكتب سعر الذهب بعد ساعة عشان تبدأ المقارنة.";
+  if(!saved)$("lognote").textContent="المتصفح مانع الحفظ، فالسجل هيضيع لما تقفل الصفحة. انسخه دلوقتي.";
+  const put=()=>{mem=L; saved=store.set("goldlog",L); drawLog()};
+  $("log").replaceChildren(...L.map(x=>{
+    const li=el("li",null,null,el("div",null,"head",el("h3",K[x.k].name),el("span",day(x.id))),el("p","الفعلي "+val(x.k,x.a)+"، والمتوقع "+val(x.k,x.f)+(x.s?x.s>0?" (▼ متوقع نزول)":" (▲ متوقع طلوع)":" (◆ قريب)"),"lead"));
+    if(x.px&&x.after){const m=x.after-x.px,hit=x.s?(m*-x.s>0?"✔ مشي مع المتوقع":"✖ مشي عكس المتوقع"):""; li.append(el("p",null,null,el("b",(m>0?"▲ ":m<0?"▼ ":"◆ ")+Math.abs(m).toFixed(1)+"$ ",m>0?"up":m<0?"down":""),hit))}
+    else{const a=el("input"),b=el("input"),s=el("button","احفظ السعر"),err=el("p",null,"note wide"),f=el("form",null,null,el("label","السعر قبل",null,a),el("label","السعر بعد ساعة",null,b),s,err);
+      a.dir=b.dir="ltr"; a.value=x.px||""; s.className="wide"; f.onsubmit=e=>{e.preventDefault(); const p=num(a.value),q=num(b.value); if(!(p>=500&&p<=20000&&q>=500&&q<=20000)){err.textContent="اكتب السعرين، زي 3640.5"; return} x.px=p; x.after=q; put()}; li.append(f)}
+    const d=el("button","امسح"); d.style.cssText="width:auto;min-height:2.75rem;margin-top:.5rem"; let sure=false;
+    d.onclick=()=>{if(!sure){sure=true; d.textContent="اضغط تاني لتأكيد المسح"; return} L.splice(L.indexOf(x),1); put()}; li.append(d); return li}));
+  $("copy").hidden=!L.length;
+  $("copy").onclick=async()=>{const t=["التاريخ,الخبر,الفعلي,المتوقع,قبل,بعد ساعة",...L.map(x=>[new Date(x.id).toISOString().slice(0,10),x.k,x.a,x.f,x.px??"",x.after??""].join(","))].join("\n");
+    try{await navigator.clipboard.writeText(t); $("copy").textContent="اتنسخ ✔"}catch(e){const a=el("textarea"); a.value=t; document.body.append(a); a.select(); const ok=document.execCommand("copy"); a.remove(); $("copy").textContent=ok?"اتنسخ ✔":"النسخ مش متاح في المتصفح ده"}};
+}
+
+// ===== الشارت والأخبار =====
+$("openchart").onclick=()=>{
+  if($("chart").firstChild){$("chart").replaceChildren(); $("openchart").textContent="افتح الشارت المباشر"; return}
+  const f=el("iframe",null,"chart"); f.title="شارت الذهب المباشر"; f.allow="fullscreen";
+  f.src="https://s.tradingview.com/widgetembed/?"+new URLSearchParams({symbol:"OANDA:XAUUSD",interval:"5",style:"2",theme:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light",timezone:"Asia/Dubai",locale:"ar_AE",hidesidetoolbar:"1"});
+  $("chart").append(f); $("openchart").textContent="اقفل الشارت"};
+function news(d){
+  $("stamp").textContent="آخر تحديث: "+day(Date.parse(d.updated));
+  $("news").replaceChildren(...d.items.map(i=>{const ef=EFFECT[i.effect]||EFFECT.mixed,src=el("p");
+    if(/^https:\/\//.test(i.url||"")){const a=el("a","المصدر: "+i.source); a.href=i.url; a.target="_blank"; a.rel="noopener"; src.append(a)} else src.textContent=i.source||"";
+    return el("li",null,null,el("h3",i.title),el("p",null,null,el("span",ef[0]+": ","effect "+ef[1]),i.why||""),src)}));
+}
+show("result"); news(NEWS); review(); list(); tick(); setInterval(tick,1000); setInterval(list,6e4);
+if(location.protocol!=="file:") fetch("news.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.items)&&d.items.length)news(d)}).catch(()=>{});
+</script>
+</body>
+</html>

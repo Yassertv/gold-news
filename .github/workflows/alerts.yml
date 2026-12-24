@@ -1,0 +1,54 @@
+name: Telegram alerts
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: setup = get your chat id, test = send a test message
+        type: choice
+        options: [setup, test, run]
+        default: test
+permissions:
+  contents: write
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: sent-${{ github.run_id }}
+          restore-keys: sent-
+      - id: before
+        run: echo "h=$(cat state/sent.json 2>/dev/null | sha1sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+      - run: python3 alerts.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode || 'run' }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - id: after
+        if: always()
+        run: echo "h=$(cat state/sent.json 2>/dev/null | sha1sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+      - if: always() && steps.before.outputs.h != steps.after.outputs.h
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: sent-${{ github.run_id }}-${{ github.run_attempt }}
+      # GitHub pauses schedules in public repos after 60 days without a commit
+      - name: Monthly heartbeat
+        if: github.event_name == 'schedule'
+        run: |
+          month=$(date -u +%Y-%m)
+          if [ "$(cat heartbeat.txt 2>/dev/null)" != "$month" ]; then
+            echo "$month" > heartbeat.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add heartbeat.txt && git commit -m "Heartbeat $month" && git push
+          fi
